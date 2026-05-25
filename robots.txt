@@ -1,0 +1,10 @@
+# Got Green Dispensary — robots.txt
+# [DEMO] Currently set to noindex for staging/demo.
+# When going live, replace the two lines below with:
+#   User-agent: *
+#   Allow: /
+#
+# Also submit /sitemap.xml to Google Search Console after launch.
+
+User-agent: *
+Disallow: /

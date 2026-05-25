@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="robots" content="index, follow" />
+    <meta
+      name="description"
+      content="Got Green Dispensary — Premium hemp-derived THCA flower, edibles, vapes, and concentrates. Lab-tested, third-party verified. Adults 21+ only. Shop featured strains and contact us to order."
+    />
+    <meta name="keywords" content="THCA flower, hemp dispensary, hemp-derived, lab tested, Got Green Dispensary" />
+
+    <meta property="og:title" content="Got Green Dispensary — Premium Hemp-Derived THCA" />
+    <meta
+      property="og:description"
+      content="Top-shelf, lab-tested THCA flower and hemp products. Third-party verified. Adults 21+ only."
+    />
+    <meta property="og:type" content="website" />
+
+    <title>Got Green Dispensary — Elevate Your Mind</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&amp;family=DM+Sans:wght@300;400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+  <body>
+    <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+      <div class="age-gate__backdrop"></div>
+      <div class="age-gate__box">
+        <div class="age-gate__leaf-deco"></div>
+        <div class="age-gate__brand">
+          <span class="age-gate__logo-icon">✦</span>
+          <span>Got Green Dispensary</span>
+        </div>
+        <h2 id="age-gate-title" class="age-gate__title">Are You 21 or Older?</h2>
+        <p class="age-gate__sub">
+          You must be 21 years of age or older to enter this site. By entering, you confirm you are of legal age and
+          agree to our Terms of Service.
+        </p>
+        <div class="age-gate__actions">
+          <button id="age-yes" class="btn btn--primary btn--lg">Yes, I'm 21+</button>
+          <button id="age-no" class="btn btn--ghost btn--lg">No, Exit</button>
+        </div>
+        <p class="age-gate__legal">
+          This site contains information about hemp-derived products. Review local laws before purchase. Not for sale to
+          minors.
+        </p>
+      </div>
+    </div>
+
+    <header class="navbar" id="navbar">
+      <div class="navbar__inner container">
+        <a href="#home" class="navbar__logo" aria-label="Got Green Dispensary — Back to top">
+          <span class="navbar__logo-mark">✦</span>
+          <span class="navbar__logo-text">
+            Got Green
+            <br />
+            <em>Dispensary</em>
+          </span>
+        </a>
+
+        <nav class="navbar__nav" id="main-nav" aria-label="Main navigation">
+          <ul class="navbar__links">
+            <li><a href="#shop" class="navbar__link">Shop</a></li>
+            <li><a href="#categories" class="navbar__link">Menu</a></li>
+            <li><a href="#lab-tested" class="navbar__link">Lab Tested</a></li>
+            <li><a href="#coas" class="navbar__link">COAs</a></li>
+            <li><a href="#about" class="navbar__link">About</a></li>
+            <li><a href="#contact" class="navbar__link">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div class="navbar__actions">
+          <button class="navbar__inquiry-btn" onclick="openInquiryPanel()" aria-label="View order inquiry list">
+            🛒 Inquiry
+            <span class="inquiry-badge" id="inquiry-badge" aria-live="polite" style="display: none">0</span>
+          </button>
+          <a href="mailto:orders@gotgreendispensary.com" class="btn btn--outline btn--sm navbar__cta">Order Now</a>
+          <button
+            class="navbar__hamburger"
+            id="hamburger"
+            aria-label="Toggle menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+      <nav>
+        <ul>
+          <li><a href="#shop" class="drawer__link">Shop</a></li>
+          <li><a href="#categories" class="drawer__link">Menu</a></li>
+          <li><a href="#lab-tested" class="drawer__link">Lab Tested</a></li>
+          <li><a href="#coas" class="drawer__link">COAs</a></li>
+          <li><a href="#about" class="drawer__link">About</a></li>
+          <li><a href="#contact" class="drawer__link">Contact</a></li>
+        </ul>
+        <button
+          class="btn btn--outline btn--sm drawer__inquiry-btn"
+          onclick="openInquiryPanel()"
+          style="margin-top: 1.5rem; width: 100%; justify-content: center"
+        >
+          🛒 View Order Inquiry
+        </button>
+        <a
+          href="mailto:orders@gotgreendispensary.com"
+          class="btn btn--primary btn--lg"
+          style="margin-top: 0.75rem; display: flex; justify-content: center"
+        >
+          📧 Email to Order
+        </a>
+      </nav>
+    </div>
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero__bg">
+          <div class="hero__bg-gradient"></div>
+          <div class="hero__bg-pattern"></div>
+          <div class="hero__bg-orb hero__bg-orb--1"></div>
+          <div class="hero__bg-orb hero__bg-orb--2"></div>
+        </div>
+        <div class="hero__content container">
+          <div class="hero__eyebrow reveal">Premium Hemp-Derived THCA · Adults 21+</div>
+          <h1 class="hero__title reveal reveal--delay-1">
+            Elevate
+            <br />
+            <em>Your Mind</em>
+          </h1>
+          <p class="hero__sub reveal reveal--delay-2">
+            Top-shelf, lab-tested THCA flower and hemp products.
+            <br class="hero__br" />
+            Third-party verified. Delivered with the experience you deserve.
+          </p>
+          <div class="hero__ctas reveal reveal--delay-3">
+            <a href="#shop" class="btn btn--primary btn--lg">Shop Featured</a>
+            <a href="#coas" class="btn btn--ghost btn--lg">View COAs</a>
+          </div>
+          <div class="hero__trust reveal reveal--delay-4">
+            <span class="hero__trust-item">✓ Lab Tested</span>
+            <span class="hero__trust-item">✓ Hemp-Derived</span>
+            <span class="hero__trust-item">✓ Third-Party Verified</span>
+          </div>
+        </div>
+        <div class="hero__scroll-hint" aria-hidden="true">
+          <span>Scroll</span>
+          <div class="hero__scroll-line"></div>
+        </div>
+      </section>
+
+      <div class="announce-strip" aria-hidden="true">
+        <div class="announce-strip__track">
+          <span>✦ Premium Hemp-Derived THCA</span>
+          <span>✦ Lab-Tested &amp; Third-Party Verified</span>
+          <span>✦ Mix &amp; Match OZ Deals Available</span>
+          <span>✦ Email for Bulk Pricing</span>
+          <span>✦ Adults 21+ Only</span>
+          <span>✦ Premium Hemp-Derived THCA</span>
+          <span>✦ Lab-Tested &amp; Third-Party Verified</span>
+          <span>✦ Mix &amp; Match OZ Deals Available</span>
+          <span>✦ Email for Bulk Pricing</span>
+          <span>✦ Adults 21+ Only</span>
+          <span>✦ Premium Hemp-Derived THCA</span>
+          <span>✦ Lab-Tested &amp; Third-Party Verified</span>
+          <span>✦ Mix &amp; Match OZ Deals Available</span>
+          <span>✦ Email for Bulk Pricing</span>
+          <span>✦ Adults 21+ Only</span>
+          <span>✦ Premium Hemp-Derived THCA</span>
+          <span>✦ Lab-Tested &amp; Third-Party Verified</span>
+          <span>✦ Mix &amp; Match OZ Deals Available</span>
+          <span>✦ Email for Bulk Pricing</span>
+          <span>✦ Adults 21+ Only</span>
+        </div>
+      </div>
+
+      <section class="intro-banner" id="about">
+        <div class="container">
+          <div class="intro-banner__grid">
+            <div class="intro-banner__text reveal">
+              <p class="label">Our Promise</p>
+              <h2 class="intro-banner__title">Enjoy the Flight</h2>
+              <p class="intro-banner__body">
+                Got Green Dispensary brings you premium hemp-derived THCA products sourced from top cultivators. Every
+                batch is third-party lab tested for potency, purity, and compliance. Expect top-shelf quality and a
+                seamless ordering experience.
+              </p>
+              <div class="intro-banner__ctas">
+                <a href="#shop" class="btn btn--primary">Browse Products</a>
+                <a href="#contact" class="btn btn--outline">Contact Us</a>
+              </div>
+            </div>
+            <div class="flower-card">
+              <div class="flower-card__img flower-card__img--main">
+                <img
+                  class="flower-card__photo"
+                  src="assets/images/products/hemp-demo.webp"
+                  alt="Premium THCA flower"
+                  loading="lazy"
+                />
+              </div>
+              <div class="flower-card__badge">Premium Flower</div>
+              <div class="flower-card__sub">THCA Hemp Flower</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories" id="categories">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Browse By Type</p>
+            <h2 class="section-title">Explore the Menu</h2>
+          </div>
+          <div class="categories__grid">
+            <div class="cat-card reveal" style="--cat-hue: 140deg">
+              <div class="cat-card__icon">🌿</div>
+              <h3 class="cat-card__name">Flower</h3>
+              <p class="cat-card__desc">
+                Indoor &amp; outdoor THCA hemp flower in a range of strains and terpene profiles.
+              </p>
+              <a href="#shop" class="cat-card__link" data-filter-jump="flower">Shop Flower →</a>
+            </div>
+            <div class="cat-card reveal reveal--delay-1" style="--cat-hue: 160deg">
+              <div class="cat-card__icon">🍬</div>
+              <h3 class="cat-card__name">Edibles</h3>
+              <p class="cat-card__desc">
+                Hemp-infused gummies and treats — lab-tested for accurate dosing and consistency.
+              </p>
+              <a href="#shop" class="cat-card__link" data-filter-jump="edibles">Shop Edibles →</a>
+            </div>
+            <div class="cat-card reveal reveal--delay-2" style="--cat-hue: 120deg">
+              <div class="cat-card__icon">💨</div>
+              <h3 class="cat-card__name">Vapes &amp; Carts</h3>
+              <p class="cat-card__desc">Premium hemp-derived vape cartridges with strain-specific terpene blends.</p>
+              <a href="#shop" class="cat-card__link" data-filter-jump="vapes">Shop Vapes →</a>
+            </div>
+            <div class="cat-card reveal reveal--delay-3" style="--cat-hue: 100deg">
+              <div class="cat-card__icon">🧴</div>
+              <h3 class="cat-card__name">Concentrates</h3>
+              <p class="cat-card__desc">Wax, live rosin, and hash — extracted from premium THCA hemp biomass.</p>
+              <a href="#shop" class="cat-card__link" data-filter-jump="concentrates">Shop Concentrates →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lab-tested" id="lab-tested">
+        <div class="lab-tested__bg"></div>
+        <div class="container">
+          <div class="lab-tested__grid">
+            <div class="lab-tested__visual reveal">
+              <div class="lab-bud lab-bud--big">
+                <div class="lab-bud__clip">
+                  <img class="lab-bud__img" src="assets/images/backgrounds/certificate-icon.webp" alt="Lab Certified" />
+                </div>
+              </div>
+              <div class="lab-badge-float">
+                <span class="lab-badge-float__icon">🔬</span>
+                <div>
+                  <strong>Lab Verified</strong>
+                  <span>Every Batch</span>
+                </div>
+              </div>
+              <div class="lab-badge-float">
+                <span class="lab-badge-float__icon">🔬</span>
+                <div>
+                  <strong>Lab Verified</strong>
+                  <span>Every Batch</span>
+                </div>
+              </div>
+            </div>
+            <div class="lab-tested__content reveal reveal--delay-1">
+              <p class="label label--light">Compliance &amp; Quality</p>
+              <h2 class="lab-tested__title">
+                Tested. Verified.
+                <em>Trusted.</em>
+              </h2>
+              <p class="lab-tested__body">
+                All Got Green THCA products are backed by comprehensive third-party laboratory testing. Every batch is
+                analyzed for potency, purity, residual solvents, microbials, and full federal compliance standards
+                before it reaches you.
+              </p>
+              <ul class="lab-tested__list">
+                <li>✓ &nbsp;Potency &amp; Cannabinoid Profiling</li>
+                <li>✓ &nbsp;Pesticide &amp; Residual Solvent Testing</li>
+                <li>✓ &nbsp;Microbial &amp; Heavy Metal Screening</li>
+                <li>✓ &nbsp;Federal Farm Bill Compliant (≤0.3% Δ9-THC)</li>
+              </ul>
+              <a href="#coas" class="btn btn--primary">View Lab Reports (COAs)</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="shop" id="shop">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Hand-Selected Strains</p>
+            <h2 class="section-title">Featured Items</h2>
+            <p class="section-sub">
+              All products are hemp-derived THCA. Review local laws before purchasing. For adults 21+ only.
+            </p>
+          </div>
+
+          <div class="shop-filters reveal" role="group" aria-label="Filter products by category">
+            <button class="filter-btn filter-btn--active" data-filter="all" aria-pressed="true">All</button>
+            <button class="filter-btn" data-filter="flower" aria-pressed="false">🌿 Flower</button>
+            <button class="filter-btn" data-filter="edibles" aria-pressed="false">🍬 Edibles</button>
+            <button class="filter-btn" data-filter="vapes" aria-pressed="false">💨 Vapes &amp; Carts</button>
+            <button class="filter-btn" data-filter="concentrates" aria-pressed="false">🧴 Concentrates</button>
+            <span class="filter-count" id="filter-count" aria-live="polite"></span>
+          </div>
+
+          <div class="products-grid" id="products-grid" aria-label="Product listing"></div>
+
+          <div id="products-empty" class="products-empty" style="display: none">
+            <p>No products in this category right now.</p>
+            <p>
+              Email us at
+              <a href="mailto:orders@gotgreendispensary.com">orders@gotgreendispensary.com</a>
+              to ask about availability.
+            </p>
+          </div>
+
+          <div class="shop__view-all reveal">
+            <p class="shop__view-all-note">Looking for a specific strain or quantity?</p>
+            <a href="#contact" class="btn btn--outline btn--lg">View Full Menu → Contact Us</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="email-promo" id="contact">
+        <div class="email-promo__bg"></div>
+        <div class="container">
+          <div class="email-promo__inner reveal">
+            <div class="email-promo__deco">✦</div>
+            <h2 class="email-promo__title">For Better Prices — Contact Us</h2>
+            <p class="email-promo__body">
+              Want to mix different strains to make up a full OZ of 14g? Buying more than an OZ?
+              <br />
+              Contact us directly for custom pricing, bulk discounts, and mix-and-match deals.
+            </p>
+
+            <div class="email-promo__cards">
+              <div class="promo-card">
+                <span class="promo-card__icon">📦</span>
+                <strong>Mix &amp; Match</strong>
+                <span>Combine strains to build your custom OZ order</span>
+              </div>
+              <div class="promo-card">
+                <span class="promo-card__icon">💰</span>
+                <strong>Bulk Pricing</strong>
+                <span>Better rates available on orders over 1 OZ</span>
+              </div>
+              <div class="promo-card">
+                <span class="promo-card__icon">⚡</span>
+                <strong>Fast Response</strong>
+                <span>Typically replied to within a few hours</span>
+              </div>
+            </div>
+
+            <div class="email-promo__actions">
+              <a href="mailto:orders@gotgreendispensary.com" class="btn btn--primary btn--xl">
+                📧 &nbsp;Email to Order
+              </a>
+
+              <button class="btn btn--ghost btn--xl" onclick="openInquiryPanel()">🛒 &nbsp;View My Inquiry List</button>
+            </div>
+
+            <p class="email-promo__note">
+              For adults 21+ only. Submitting an inquiry is not a completed order or payment. All orders are confirmed
+              directly by Got Green staff. Review local laws before placing an order. All products are hemp-derived and
+              federally compliant.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="coa-section" id="coas">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="label">Transparency First</p>
+            <h2 class="section-title">Lab Reports &amp; COAs</h2>
+            <p class="section-sub">
+              Every product is tested by an accredited third-party laboratory. Certificates of Analysis available for
+              every strain upon request.
+            </p>
+          </div>
+
+          <div class="coa-grid">
+            <div class="coa-badge reveal">
+              <div class="coa-badge__icon">🔬</div>
+              <h3>Third-Party Tested</h3>
+              <p>All flower and products tested by ISO/IEC 17025 accredited laboratories.</p>
+            </div>
+            <div class="coa-badge reveal reveal--delay-1">
+              <div class="coa-badge__icon">📋</div>
+              <h3>COAs Available</h3>
+              <p>Certificates of Analysis available for every strain. Email us to request the COA for any product.</p>
+            </div>
+            <div class="coa-badge reveal reveal--delay-2">
+              <div class="coa-badge__icon">⚖️</div>
+              <h3>Farm Bill Compliant</h3>
+              <p>All products contain ≤0.3% Δ9-THC on a dry weight basis per the 2018 Farm Bill.</p>
+            </div>
+            <div class="coa-badge reveal reveal--delay-3">
+              <div class="coa-badge__icon">🌿</div>
+              <h3>Hemp-Derived Only</h3>
+              <p>100% hemp-derived cannabinoids. No marijuana. Legal at the federal level.</p>
+            </div>
+          </div>
+
+          <div class="coa-product-section reveal">
+            <h3 class="coa-product-section__title">Current Strain COA Status</h3>
+            <div id="coa-product-list" class="coa-product-list" aria-label="COA status by product"></div>
+            <p class="coa-product-section__note">
+              COA status shown above is accurate as of our most recent inventory. Contact us if you need a COA for a
+              specific batch or lot number.
+            </p>
+          </div>
+
+          <div class="coa-cta reveal">
+            <p>Need a COA for a specific strain?</p>
+            <a href="mailto:orders@gotgreendispensary.com?subject=COA Request" class="btn btn--outline btn--lg">
+              Request a COA by Email
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="newsletter" id="newsletter">
+        <div class="newsletter__bg"></div>
+        <div class="container">
+          <div class="newsletter__inner reveal">
+            <p class="label label--light">Don't Miss a Drop</p>
+            <h2 class="newsletter__title">Stay in the Loop</h2>
+            <p class="newsletter__sub">
+              Get notified about new strains, restock alerts, and exclusive pricing. No spam, ever.
+            </p>
+            <form class="newsletter__form" id="newsletter-form" onsubmit="handleNewsletterSubmit(event)" novalidate="">
+              <input
+                type="email"
+                class="newsletter__input"
+                placeholder="your@email.com"
+                required=""
+                aria-label="Email address"
+                autocomplete="email"
+              />
+              <button type="submit" class="btn btn--primary btn--lg">Sign Up</button>
+            </form>
+            <p id="newsletter-msg" class="newsletter__msg" aria-live="polite" role="status"></p>
+            <p class="newsletter__legal">
+              For adults 21+ only. By subscribing you confirm you are of legal age. Unsubscribe anytime.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__grid">
+          <div class="footer__brand">
+            <div class="footer__logo">
+              <span class="footer__logo-mark">✦</span>
+              <span>
+                Got Green
+                <br />
+                <em>Dispensary</em>
+              </span>
+            </div>
+            <p class="footer__tagline">
+              Premium hemp-derived THCA products. Lab-tested, third-party verified. Adults 21+ only.
+            </p>
+            <p class="footer__compliance">
+              All products are hemp-derived and contain ≤0.3% Δ9-THC. These statements have not been evaluated by the
+              FDA. Not intended to diagnose, treat, cure, or prevent any disease. Review local laws before purchase.
+            </p>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">Shop</h4>
+            <ul class="footer__links">
+              <li><a href="#shop">Shop All</a></li>
+              <li><a href="#categories">Flower</a></li>
+              <li><a href="#categories">Edibles</a></li>
+              <li><a href="#categories">Vapes &amp; Carts</a></li>
+              <li><a href="#categories">Concentrates</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">Info</h4>
+            <ul class="footer__links">
+              <li><a href="#coas">COAs / Lab Reports</a></li>
+              <li><a href="#lab-tested">Lab Tested</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact &amp; Order</a></li>
+              <li><a href="#newsletter">Newsletter</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col">
+            <h4 class="footer__col-title">Legal</h4>
+            <ul class="footer__links">
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    showLegal('privacy');
+                    return false;
+                  "
+                >
+                  Privacy Policy
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    showLegal('terms');
+                    return false;
+                  "
+                >
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#"
+                  onclick="
+                    showLegal('age');
+                    return false;
+                  "
+                >
+                  Age Verification Policy
+                </a>
+              </li>
+            </ul>
+            <div class="footer__contact">
+              <h4 class="footer__col-title" style="margin-top: 1.5rem">Contact</h4>
+              <a href="mailto:orders@gotgreendispensary.com" class="footer__email">orders@gotgreendispensary.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copy">
+            © 2026 Got Green Dispensary. All rights reserved. Hemp-derived products for adults 21+ only.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <button class="float-text-btn" id="float-text-btn" aria-label="Text or email us" onclick="toggleTextWidget()">
+      <span class="float-text-btn__icon">💬</span>
+      <span class="float-text-btn__label">Contact Us</span>
+    </button>
+
+    <div class="text-widget" id="text-widget" aria-hidden="true" role="dialog" aria-label="Contact options">
+      <div class="text-widget__header">
+        <span>✦ Got Green Dispensary</span>
+        <button onclick="toggleTextWidget()" aria-label="Close contact widget">×</button>
+      </div>
+      <div class="text-widget__body">
+        <p>Have a question or want to place an order?</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; opacity: 0.8">
+          Text us or send an email and we'll get back to you fast.
+        </p>
+      </div>
+      <div class="text-widget__actions">
+        <a href="sms:+18323688366" class="btn btn--primary btn--sm" style="width: 100%; justify-content: center">
+          📱 Text Us Now
+        </a>
+        <a
+          href="mailto:orders@gotgreendispensary.com"
+          class="btn btn--ghost btn--sm"
+          style="width: 100%; justify-content: center; margin-top: 0.5rem"
+        >
+          ✉️ Send Email
+        </a>
+      </div>
+      <p class="text-widget__note">Adults 21+ only. Local laws may apply.</p>
+    </div>
+
+    <button
+      class="inquiry-float-btn"
+      id="inquiry-float-btn"
+      onclick="openInquiryPanel()"
+      aria-label="View order inquiry"
+      style="display: none"
+    >
+      🛒
+      <span class="inquiry-float-btn__count">0</span>
+      item(s) in inquiry
+    </button>
+
+    <div class="product-modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+      <div class="product-modal__backdrop" onclick="closeProductModal()"></div>
+      <div class="product-modal__box">
+        <button class="product-modal__close" onclick="closeProductModal()" aria-label="Close product details">×</button>
+        <div class="product-modal__img" id="modal-img" aria-hidden="true"></div>
+        <div class="product-modal__content">
+          <div class="product-modal__header">
+            <p class="label" id="modal-type"></p>
+            <span class="product-card__stock" id="modal-stock"></span>
+          </div>
+          <h2 id="modal-product-name"></h2>
+          <p id="modal-desc" class="product-modal__desc"></p>
+
+          <div
+            id="modal-weight-selector"
+            class="weight-selector weight-selector--modal"
+            role="group"
+            aria-label="Select weight"
+            style="display: none"
+          ></div>
+
+          <p id="modal-weight-msg" class="weight-required-msg" style="display: none">Please select a weight first.</p>
+
+          <p class="product-modal__price" id="modal-price"></p>
+          <ul class="product-modal__tags" id="modal-tags"></ul>
+
+          <div id="modal-coa-status" class="product-modal__coa"></div>
+
+          <div class="product-modal__order-actions">
+            <button
+              id="modal-inquire-btn"
+              class="btn btn--primary btn--lg"
+              style="width: 100%; justify-content: center"
+            >
+              + Add to Inquiry List
+            </button>
+            <div class="product-modal__order-links">
+              <a id="modal-email-btn" href="#" class="btn btn--outline btn--sm">📧 Email to Order</a>
+              <a id="modal-sms-btn" href="#" class="btn btn--outline btn--sm">📱 Text to Order</a>
+            </div>
+          </div>
+
+          <p class="product-modal__inquiry-note">
+            ⚠️ Adding to your inquiry list or clicking "Email/Text to Order" is
+            <strong>not</strong>
+            a completed purchase. Orders are confirmed directly by Got Green staff.
+          </p>
+          <p class="product-modal__legal">
+            Hemp-derived THCA. Not intended to diagnose, treat, cure, or prevent any disease. Review local laws before
+            purchase. Adults 21+ only.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="inquiry-panel" id="inquiry-panel" role="dialog" aria-modal="true" aria-labelledby="inquiry-panel-title">
+      <div class="inquiry-panel__backdrop"></div>
+      <div class="inquiry-panel__box">
+        <div class="inquiry-panel__header">
+          <h2 id="inquiry-panel-title" class="inquiry-panel__title">🛒 Order Inquiry List</h2>
+          <button class="inquiry-panel__close" onclick="closeInquiryPanel()" aria-label="Close inquiry panel">×</button>
+        </div>
+
+        <div class="inquiry-panel__body">
+          <div id="inquiry-empty" class="inquiry-empty">
+            <p>Your inquiry list is empty.</p>
+            <p>
+              Click
+              <strong>"+ Inquire"</strong>
+              on any product card, or
+              <strong>"Add to Inquiry List"</strong>
+              inside a product page.
+            </p>
+          </div>
+
+          <div id="inquiry-list" class="inquiry-list"></div>
+
+          <div id="inquiry-actions" class="inquiry-actions" style="display: none">
+            <p class="inquiry-disclaimer">
+              ⚠️ This is an
+              <strong>order inquiry only</strong>
+              — not a completed purchase or payment. Got Green staff will confirm your order, availability, and total
+              before anything is finalized.
+            </p>
+            <div class="inquiry-action-btns">
+              <button
+                class="btn btn--primary btn--lg"
+                onclick="sendInquiryEmail()"
+                style="width: 100%; justify-content: center"
+              >
+                📧 Send Inquiry by Email
+              </button>
+              <button
+                class="btn btn--outline btn--lg"
+                onclick="sendInquirySMS()"
+                style="width: 100%; justify-content: center"
+              >
+                📱 Send Inquiry by Text
+              </button>
+            </div>
+            <button
+              class="inquiry-clear-btn"
+              onclick="
+                if (confirm('Clear your inquiry list?')) {
+                  clearInquiry();
+                }
+              "
+            >
+              Clear list
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="legal-modal" id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+      <div class="legal-modal__backdrop" onclick="closeLegal()"></div>
+      <div class="legal-modal__box">
+        <button class="legal-modal__close" onclick="closeLegal()" aria-label="Close">×</button>
+        <h2 id="legal-title"></h2>
+        <div id="legal-content" class="legal-modal__content"></div>
+      </div>
+    </div>
+
+    <script src="src/js/script.js"></script>
+
+    <script>
+      document.querySelectorAll("[data-filter-jump]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          var cat = this.getAttribute("data-filter-jump");
+          setTimeout(function () {
+            var btn = document.querySelector('[data-filter="' + cat + '"]');
+            if (btn) btn.click();
+          }, 600);
+        });
+      });
+    </script>
+  </body>
+</html>
